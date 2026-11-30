@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-FT1 - Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-FT1 / DMC-TS1 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FT1__120.bin` (v1.20, 10028544 bytes)
-- **MD5 (@0x040)**: `fa016ef2ee6f660396f083fe5de7aa3b` (verified)
-- **SHA-256 roundtrip**: `49ac89061ec6889ac2d6f8a437f39bc902aae1ba19e558f17d3d8fde184da254`
-- **SDRAM VMA**: `0x77900000`
-- **Ghidra 12.2 C**: **9 582 functions** (99.76% clean, 411 628 lines, 9.97 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (13)
+- **Camera**: Panasonic Lumix DMC-FT1 / DMC-TS1
+- **SoC / CPU**: Venus Engine HD (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FT1__120.bin` (v1.20, `10028544` bytes / `0x990600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `fa016ef2ee6f660396f083fe5de7aa3b` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `49ac89061ec6889ac2d6f8a437f39bc902aae1ba19e558f17d3d8fde184da254`
+- **SDRAM Load Address (VMA)**: `0x77900000`
+- **Ghidra 12.2 C Decompilation**: **9 582 functions** (**99.76% clean**, 411 628 lines, 9.97 MB) in `decompiled/ft1_program_all.c`
+
+---
+
+## 2. Partition Table (13 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -24,7 +32,9 @@
 | `11` | `ninsho_fc1` | `0x970600` | `0x4000` (16 KB) | `0x0111c000` |
 | `12` | `ninsho_fc2` | `0x974600` | `0x1c000` (112 KB) | `0x01120000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FT1 v1.20 ===
